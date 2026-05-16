@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Agent Cheat Sheet</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --orange: #d29922;
+    --purple: #bc8cff;
+    --red: #f85149;
+    --cyan: #39d2c0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+  h2 {
+    font-size: 1.3rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+  }
+  h3 { font-size: 1rem; margin: 1.2rem 0 0.5rem; color: var(--cyan); }
+  code {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-family: "SF Mono", "Fira Code", monospace;
+    font-size: 0.88em;
+    color: var(--orange);
+  }
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 0.8rem 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  pre code { background: none; border: none; padding: 0; color: var(--text); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.8rem 0;
+    font-size: 0.9rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+  th { color: var(--muted); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  td:first-child { white-space: nowrap; }
+  .tag {
+    display: inline-block;
+    padding: 0.1em 0.5em;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-right: 0.3em;
+  }
+  .tag-session { background: #1a3a5c; color: var(--accent); }
+  .tag-config { background: #3d2c0a; color: var(--orange); }
+  .tag-tool { background: #1a3c2a; color: var(--green); }
+  .tag-utility { background: #2d1a3c; color: var(--purple); }
+  .tag-gateway { background: #3c1a1a; color: var(--red); }
+  .tip {
+    background: #1a2332;
+    border-left: 3px solid var(--accent);
+    padding: 0.8rem 1rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem;
+  }
+  .tip strong { color: var(--accent); }
+  .pattern {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 0.6rem 0;
+  }
+  .pattern-label {
+    font-weight: 700;
+    color: var(--green);
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+  }
+  .pattern-example { color: var(--muted); font-size: 0.88rem; }
+  .pattern-example code { color: var(--cyan); }
+  .nav {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 0.3em 0.7em;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+  .nav a:hover { color: var(--accent); border-color: var(--accent); }
+  .category-header {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 1.5rem 0 0.5rem;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<h1>Hermes Agent Cheat Sheet</h1>
+<p class="subtitle">Slash commands, prompting verbs, effective patterns — quick reference for daily use.</p>
+
+<div class="nav">
+  <a href="#slash-commands">Slash Commands</a>
+  <a href="#verbs">Prompting Verbs</a>
+  <a href="#patterns">Prompt Patterns</a>
+  <a href="#context">Context Patterns</a>
+  <a href="#multi-step">Multi-Step Workflows</a>
+  <a href="#tips">Pro Tips</a>
+</div>
+
+<!-- ==================== SLASH COMMANDS ==================== -->
+<h2 id="slash-commands">Slash Commands</h2>
+
+<h3>Session Control</h3>
+<table>
+  <tr><th>Command</th><th>What it does</th><th>When to use</th></tr>
+  <tr><td><code>/new</code></td><td>Fresh session, clear context</td><td>Start a completely new topic</td></tr>
+  <tr><td><code>/retry</code></td><td>Resend last message</td><td>Got a bad response, try again</td></tr>
+  <tr><td><code>/undo</code></td><td>Remove last exchange</td><td>Correct a mistake in your last message</td></tr>
+  <tr><td><code>/compress</code></td><td>Manually compress context</td><td>Long session, running out of tokens</td></tr>
+  <tr><td><code>/background &lt;prompt&gt;</code></td><td>Run task in background</td><td>Long-running task, keep chatting</td></tr>
+  <tr><td><code>/stop</code></td><td>Kill background processes</td><td>Cancel a running background task</td></tr>
+  <tr><td><code>/resume [name]</code></td><td>Resume a named session</td><td>Pick up where you left off</td></tr>
+  <tr><td><code>/title &lt;name&gt;</code></td><td>Name the session</td><td>Organize sessions for later lookup</td></tr>
+  <tr><td><code>/goal &lt;text&gt;</code></td><td>Set a standing goal</td><td>Give agent a persistent objective across turns</td></tr>
+</table>
+
+<h3>Configuration</h3>
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>/model [name]</code></td><td>Show or change the current model</td></tr>
+  <tr><td><code>/config</code></td><td>Show current configuration</td></tr>
+  <tr><td><code>/reasoning [level]</code></td><td>Set reasoning effort: none | minimal | low | medium | high | xhigh</td></tr>
+  <tr><td><code>/verbose</code></td><td>Cycle verbosity: off → new → all → verbose</td></tr>
+  <tr><td><code>/yolo</code></td><td>Toggle command approval bypass</td></tr>
+  <tr><td><code>/personality &lt;name&gt;</code></td><td>Set personality profile</td></tr>
+</table>
+
+<h3>Tools & Skills</h3>
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>/tools</code></td><td>Manage enabled tools</td></tr>
+  <tr><td><code>/toolsets</code></td><td>List available toolsets</td></tr>
+  <tr><td><code>/skills</code></td><td>Search and install skills</td></tr>
+  <tr><td><code>/skill &lt;name&gt;</code></td><td>Load a skill into current session</td></tr>
+  <tr><td><code>/reload-skills</code></td><td>Re-scan skills directory</td></tr>
+  <tr><td><code>/reload-mcp</code></td><td>Reload MCP servers</td></tr>
+  <tr><td><code>/cron</code></td><td>Manage cron jobs</td></tr>
+  <tr><td><code>/kanban</code></td><td>Multi-agent collaboration board</td></tr>
+</table>
+
+<h3>Utility</h3>
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>/branch</code></td><td>Branch the current session (fork context)</td></tr>
+  <tr><td><code>/fast</code></td><td>Toggle fast processing mode</td></tr>
+  <tr><td><code>/history</code></td><td>Show conversation history</td></tr>
+  <tr><td><code>/save</code></td><td>Save conversation to file</td></tr>
+  <tr><td><code>/usage</code></td><td>Show token usage stats</td></tr>
+  <tr><td><code>/agents</code></td><td>Show active agents and tasks</td></tr>
+  <tr><td><code>/help</code></td><td>Show all commands</td></tr>
+  <tr><td><code>/commands</code></td><td>Browse commands (paginated)</td></tr>
+</table>
+
+<div class="tip">
+  <strong>Key tip:</strong> Tool changes (enable/disable) take effect on <code>/new</code> or <code>/reset</code>, not mid-conversation. Always start a fresh session after changing tools.
+</div>
+
+<!-- ==================== VERBS ==================== -->
+<h2 id="verbs">Prompting Verbs</h2>
+
+<h3>Create & Generate</h3>
+<table>
+  <tr><th>Verb</th><th>Use when</th><th>Example</th></tr>
+  <tr><td><strong>Write</strong></td><td>Produce original text from scratch</td><td>"Write an email to the vendor about late delivery"</td></tr>
+  <tr><td><strong>Generate</strong></td><td>Create structured output</td><td>"Generate a table comparing the top 5 cloud providers"</td></tr>
+  <tr><td><strong>Draft</strong></td><td>First version, expect revisions</td><td>"Draft a proposal for migrating to Kubernetes"</td></tr>
+  <tr><td><strong>Design</strong></td><td>Architect something from scratch</td><td>"Design a REST API for user management"</td></tr>
+  <tr><td><strong>Create</strong></td><td>Make a file, resource, or artifact</td><td>"Create a cron job that runs every Monday at 9am"</td></tr>
+</table>
+
+<h3>Analyze & Understand</h3>
+<table>
+  <tr><th>Verb</th><th>Use when</th><th>Example</th></tr>
+  <tr><td><strong>Explain</strong></td><td>Break down a concept or mechanism</td><td>"Explain how FSDP works in PyTorch"</td></tr>
+  <tr><td><strong>Analyze</strong></td><td>Examine deeply for patterns or insights</td><td>"Analyze this error log for root cause"</td></tr>
+  <tr><td><strong>Compare</strong></td><td>Side-by-side evaluation</td><td>"Compare LoRA vs QLoRA for fine-tuning"</td></tr>
+  <tr><td><strong>Evaluate</strong></td><td>Judge quality, trade-offs, or correctness</td><td>"Evaluate whether this architecture scales to 10k users"</td></tr>
+  <tr><td><strong>Summarize</strong></td><td>Condense to key points</td><td>"Summarize this 50-page paper in 5 bullets"</td></tr>
+  <tr><td><strong>Audit</strong></td><td>Systematic review for issues</td><td>"Audit the portfolio scripts for ticker drift"</td></tr>
+</table>
+
+<h3>Transform & Modify</h3>
+<table>
+  <tr><th>Verb</th><th>Use when</th><th>Example</th></tr>
+  <tr><td><strong>Rewrite</strong></td><td>Rephrase with different tone/clarity</td><td>"Rewrite this for a non-technical audience"</td></tr>
+  <tr><td><strong>Refactor</strong></td><td>Restructure code, same behavior</td><td>"Refactor this function to use async/await"</td></tr>
+  <tr><td><strong>Convert</strong></td><td>Change format or representation</td><td>"Convert this JSON to a CSV table"</td></tr>
+  <tr><td><strong>Translate</strong></td><td>Language or jargon translation</td><td>"Translate this error message to plain English"</td></tr>
+  <tr><td><strong>Simplify</strong></td><td>Make complex things accessible</td><td>"Simplify this regex so I can understand it"</td></tr>
+</table>
+
+<h3>Fix & Debug</h3>
+<table>
+  <tr><th>Verb</th><th>Use when</th><th>Example</th></tr>
+  <tr><td><strong>Fix</strong></td><td>Something is broken, make it work</td><td>"Fix the 404 error on the deployment"</td></tr>
+  <tr><td><strong>Debug</strong></td><td>Find the root cause</td><td>"Debug why the cron job isn't firing"</td></tr>
+  <tr><td><strong>Troubleshoot</strong></td><td>Diagnose why something isn't working</td><td>"Troubleshoot the gateway connection issue"</td></tr>
+  <tr><td><strong>Resolve</strong></td><td>Handle a conflict or error state</td><td>"Resolve the merge conflict in main"</td></tr>
+</table>
+
+<h3>Search & Retrieve</h3>
+<table>
+  <tr><th>Verb</th><th>Use when</th><th>Example</th></tr>
+  <tr><td><strong>Find</strong></td><td>Locate specific information</td><td>"Find the config file for the gateway"</td></tr>
+  <tr><td><strong>Search</strong></td><td>Broad discovery across sources</td><td>"Search past sessions for the Docker setup"</td></tr>
+  <tr><td><strong>Look up</strong></td><td>Quick factual queries</td><td>"Look up the current price of 9988.HK"</td></tr>
+  <tr><td><strong>Extract</strong></td><td>Pull data from a larger document</td><td>"Extract all the API endpoints from this spec"</td></tr>
+</table>
+
+<h3>Execute & Operate</h3>
+<table>
+  <tr><th>Verb</th><th>Use when</th><th>Example</th></tr>
+  <tr><td><strong>Run</strong></td><td>Execute a command or script</td><td>"Run the test suite and report failures"</td></tr>
+  <tr><td><strong>Deploy</strong></td><td>Put something live</td><td>"Deploy the HTML report to GitHub Pages"</td></tr>
+  <tr><td><strong>Set up</strong></td><td>Configure from scratch</td><td>"Set up a webhook for price alerts"</td></tr>
+  <tr><td><strong>Automate</strong></td><td>Make a manual process run on its own</td><td>"Automate the daily market brief generation"</td></tr>
+</table>
+
+<h3>Verify & Validate</h3>
+<table>
+  <tr><th>Verb</th><th>Use when</th><th>Example</th></tr>
+  <tr><td><strong>Check</strong></td><td>Quick verification</td><td>"Check if the gateway is running"</td></tr>
+  <tr><td><strong>Verify</strong></td><td>Confirm something works as expected</td><td>"Verify the deployed page renders correctly"</td></tr>
+  <tr><td><strong>Test</strong></td><td>Run assertions to prove correctness</td><td>"Test the fix with both A-share and HK-share tickers"</td></tr>
+</table>
+
+<!-- ==================== PROMPT PATTERNS ==================== -->
+<h2 id="patterns">Effective Prompt Patterns</h2>
+
+<div class="pattern">
+  <div class="pattern-label">Pattern 1: Role + Task + Constraints</div>
+  <div class="pattern-example">
+    <code>"Act as a senior systems architect. Design a message queue for handling 10k events/sec. Constraints: must use Redis, support at-least-once delivery, and fit in 512MB RAM."</code>
+  </div>
+</div>
+
+<div class="pattern">
+  <div class="pattern-label">Pattern 2: Chain of Verbs</div>
+  <div class="pattern-example">
+    <code>"Extract the error logs, analyze the root cause, and fix the issue. Then verify the fix by running the test suite."</code>
+  </div>
+</div>
+
+<div class="pattern">
+  <div class="pattern-label">Pattern 3: Format Specification</div>
+  <div class="pattern-example">
+    <code>"Summarize the key findings in a table with columns: Component, Issue, Severity, Fix. Keep each cell under 20 words."</code>
+  </div>
+</div>
+
+<div class="pattern">
+  <div class="pattern-label">Pattern 4: Example-Driven (Few-Shot)</div>
+  <div class="pattern-example">
+    <code>"Convert these dates to ISO format. Example: 'Jan 5, 2026' → '2026-01-05'. Now convert: 'March 15th' and '2025/12/1'."</code>
+  </div>
+</div>
+
+<div class="pattern">
+  <div class="pattern-label">Pattern 5: Negative Constraints</div>
+  <div class="pattern-example">
+    <code>"Write a deployment checklist. Do NOT include steps that require manual intervention. Do NOT use emojis."</code>
+  </div>
+</div>
+
+<div class="pattern">
+  <div class="pattern-label">Pattern 6: Progressive Disclosure</div>
+  <div class="pattern-example">
+    <code>"First, outline the architecture. Then, I'll ask you to implement each component one at a time."</code>
+  </div>
+</div>
+
+<div class="pattern">
+  <div class="pattern-label">Pattern 7: Verification Request</div>
+  <div class="pattern-example">
+    <code>"After making the change, run the tests and confirm all pass. If any fail, explain why before fixing."</code>
+  </div>
+</div>
+
+<div class="pattern">
+  <div class="pattern-label">Pattern 8: Source Grounding</div>
+  <div class="pattern-example">
+    <code>"Check our existing skills and local files first before proposing a solution. Cite what you find."</code>
+  </div>
+</div>
+
+<!-- ==================== CONTEXT PATTERNS ==================== -->
+<h2 id="context">Context & Information Patterns</h2>
+
+<h3>How to give good context</h3>
+<table>
+  <tr><th>Instead of</th><th>Say this</th></tr>
+  <tr><td>"It's broken"</td><td>"The gateway returns 502 when I send a Telegram message. Logs show connection timeout to port 8080."</td></tr>
+  <tr><td>"Fix this code"</td><td>"This function returns null when the input has nested arrays. Expected: flatten and return values. Here's the code and a failing test case."</td></tr>
+  <tr><td>"What happened?"</td><td>"What changed between the last successful deploy at 3pm and the failure at 3:15? Check the git log and CI status."</td></tr>
+  <tr><td>"Make it better"</td><td>"Improve the error handling. Currently it swallows exceptions. Add retry logic with exponential backoff, max 3 attempts."</td></tr>
+</table>
+
+<h3>Context that matters</h3>
+<table>
+  <tr><th>Include</th><th>Why</th></tr>
+  <tr><td>Error messages (full, not truncated)</td><td>Exact errors pinpoint the problem</td></tr>
+  <tr><td>File paths and line numbers</td><td>Saves lookup time</td></tr>
+  <tr><td>What you already tried</td><td>Prevents suggesting things you've ruled out</td></tr>
+  <tr><td>Expected vs actual behavior</td><td>Clarifies what "broken" means</td></tr>
+  <tr><td>Relevant environment details</td><td>OS, version, config — matters for debugging</td></tr>
+</table>
+
+<!-- ==================== MULTI-STEP ==================== -->
+<h2 id="multi-step">Multi-Step Workflow Patterns</h2>
+
+<h3>Research → Decision → Action</h3>
+<pre><code>"Research the top 3 vector databases for our use case (10M vectors, low latency, Python SDK).
+ Compare them in a table. Then recommend one and explain why.
+ If I approve, set it up."</code></pre>
+
+<h3>Plan → Review → Execute</h3>
+<pre><code>"First, write an implementation plan for migrating from REST to GraphQL.
+ Don't execute anything yet — I want to review the plan.
+ After I approve, execute it step by step."</code></pre>
+
+<h3>Discover → Diagnose → Fix → Verify</h3>
+<pre><code>"Find all scripts in the portfolio that have hardcoded ticker lists.
+ Check which ones have drifted from the master cache.
+ Fix the drift by replacing hardcoded lists with cache lookups.
+ Run tests to verify nothing broke."</code></pre>
+
+<h3>Background Task + Continue Working</h3>
+<pre><code>"Scrape all 11 remaining ministry book categories in the background.
+ I'll keep working on other things while it runs.
+ Notify me when it's done."</code></pre>
+
+<!-- ==================== TIPS ==================== -->
+<h2 id="tips">Pro Tips</h2>
+
+<div class="tip">
+  <strong>1. Stronger verbs = better results.</strong> "Fix the bug in price_attribution.py" is 10x better than "Can you look at this?" — it tells the agent you want a solution, not exploration.
+</div>
+
+<div class="tip">
+  <strong>2. Use <code>/skill &lt;name&gt;</code> to load domain knowledge.</strong> Before asking about GitHub PRs, load <code>/skill github-pr-workflow</code>. Before Docker questions, load <code>/skill docker-management</code>. Skills contain proven workflows.
+</div>
+
+<div class="tip">
+  <strong>3. Use <code>/goal</code> for multi-turn objectives.</strong> Set a standing goal like <code>/goal Migrate all portfolio scripts to use the central ticker cache</code> and the agent will keep working toward it across messages.
+</div>
+
+<div class="tip">
+  <strong>4. Use <code>/background</code> for long tasks.</strong> <code>/background Scrape all remaining ministry book categories</code> lets you keep chatting while the work happens.
+</div>
+
+<div class="tip">
+  <strong>5. Use <code>/branch</code> to explore alternatives.</strong> Branch the session to try a different approach without losing your current context.
+</div>
+
+<div class="tip">
+  <strong>6. Add output constraints.</strong> "Summarize in 3 bullets" / "Table with these columns" / "Under 200 words" — constraints force focused, useful output.
+</div>
+
+<div class="tip">
+  <strong>7. Say "check first" to avoid redundant work.</strong> "Check if a skill already covers this before writing a new script" — saves time and leverages existing knowledge.
+</div>
+
+<div class="tip">
+  <strong>8. Use "don't" constraints.</strong> "Don't use placeholder values" / "Don't invent chapter names — use source naming" — negative constraints are as important as positive instructions.
+</div>
+
+<div class="tip">
+  <strong>9. Ask for reasoning on important decisions.</strong> "Explain your reasoning before executing" — catches bad assumptions before they become expensive mistakes.
+</div>
+
+<div class="tip">
+  <strong>10. Use <code>/undo</code> to correct yourself.</strong> Typed the wrong thing? <code>/undo</code> removes your last message so the agent doesn't act on a mistake.
+</div>
+
+</body>
+</html>
